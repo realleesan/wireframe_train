@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý tàu - Wireframe</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <div class="wireframe-placeholder placeholder-logo">LOGO</div>
+            <nav class="nav-links">
+                <a href="../index.html">Trang khách</a>
+                <a href="dashboard.html">Bảng điều khiển</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="layout-admin">
+            <aside class="sidebar-wireframe">
+                <h3>Menu quản trị</h3>
+                <div class="nav-vertical">
+                    <a href="dashboard.html">Tổng quan</a>
+                    <a href="trains.html" class="active">Quản lý tàu</a>
+                    <a href="schedules.html">Lịch trình</a>
+                    <a href="tickets.html">Quản lý vé</a>
+                    <a href="users.html">Người dùng</a>
+                    <a href="reports.html">Báo cáo</a>
+                    <a href="analytics.html">Phân tích</a>
+                    <a href="settings.html">Cài đặt</a>
+                </div>
+            </aside>
+
+            <section class="stack-gap-md">
+                <div class="wireframe-box stack-gap-md">
+                    <h2>Tìm kiếm & thao tác</h2>
+                    <div class="wireframe-placeholder">Thanh tìm kiếm</div>
+                    <div class="wireframe-placeholder placeholder-row">Bộ lọc nhanh</div>
+                    <div class="wireframe-placeholder placeholder-row">Nút thêm tàu</div>
+                </div>
+
+                <div class="wireframe-box stack-gap-md">
+                    <h2>Danh sách tàu</h2>
+                    <div class="table-wireframe">
+                        <div class="wireframe-placeholder">Bảng danh sách tàu</div>
+                        <div class="wireframe-placeholder placeholder-row">Hàng dữ liệu</div>
+                        <div class="wireframe-placeholder placeholder-row">Hàng dữ liệu</div>
+                        <div class="wireframe-placeholder placeholder-row">Điều hướng trang</div>
+                    </div>
+                </div>
+
+                <div class="wireframe-box stack-gap-md">
+                    <h2>Chi tiết tàu</h2>
+                    <div class="wireframe-placeholder">Tóm tắt thông tin tàu</div>
+                    <div class="wireframe-placeholder">Danh sách toa tàu</div>
+                    <div class="wireframe-placeholder placeholder-row">Nhóm nút hành động</div>
+                </div>
+
+                <div class="wireframe-box stack-gap-md">
+                    <h2>Mẫu form tàu</h2>
+                    <form class="form-container">
+                        <div class="form-group">
+                            <label for="train-code">Mã tàu</label>
+                            <input type="text" id="train-code" class="form-control" placeholder="Nhập" title="Mã tàu">
+                        </div>
+                        <div class="form-group">
+                            <label for="train-name">Tên tàu</label>
+                            <input type="text" id="train-name" class="form-control" placeholder="Nhập" title="Tên tàu">
+                        </div>
+                        <div class="form-group">
+                            <label for="route">Tuyến đường</label>
+                            <input type="text" id="route" class="form-control" placeholder="VD: Hà Nội → Sài Gòn" title="Tuyến đường">
+                        </div>
+                        <div class="form-group">
+                            <label for="train-status">Trạng thái</label>
+                            <select id="train-status" class="form-control" title="Trạng thái">
+                                <option>Placeholder</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn placeholder-cta">Lưu thông tin</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="wireframe-placeholder placeholder-footer">Footer quản trị</div>
+        </div>
+    </footer>
+</body>
+</html>

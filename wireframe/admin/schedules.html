@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý lịch trình - Wireframe</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container nav">
+            <div class="wireframe-placeholder placeholder-logo">LOGO</div>
+            <nav class="nav-links">
+                <a href="../index.html">Trang khách</a>
+                <a href="dashboard.html">Bảng điều khiển</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="layout-admin">
+            <aside class="sidebar-wireframe">
+                <h3>Menu quản trị</h3>
+                <div class="nav-vertical">
+                    <a href="dashboard.html">Tổng quan</a>
+                    <a href="trains.html">Quản lý tàu</a>
+                    <a href="schedules.html" class="active">Lịch trình</a>
+                    <a href="tickets.html">Quản lý vé</a>
+                    <a href="users.html">Người dùng</a>
+                    <a href="reports.html">Báo cáo</a>
+                    <a href="analytics.html">Phân tích</a>
+                    <a href="settings.html">Cài đặt</a>
+                </div>
+            </aside>
+
+            <section class="stack-gap-md">
+                <div class="wireframe-box stack-gap-md">
+                    <h2>Bộ lọc lịch trình</h2>
+                    <form class="form-container">
+                        <div class="form-group">
+                            <label for="date-range">Khoảng ngày</label>
+                            <input type="text" id="date-range" class="form-control" placeholder="DD/MM/YYYY - DD/MM/YYYY" title="Khoảng ngày">
+                        </div>
+                        <div class="form-group">
+                            <label for="route">Tuyến đường</label>
+                            <select id="route" class="form-control" title="Tuyến đường">
+                                <option>Placeholder</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Trạng thái</label>
+                            <select id="status" class="form-control" title="Trạng thái">
+                                <option>Placeholder</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn placeholder-cta">Áp dụng bộ lọc</button>
+                    </form>
+                </div>
+
+                <div class="wireframe-box stack-gap-md">
+                    <h2>Danh sách lịch trình</h2>
+                    <div class="table-wireframe">
+                        <div class="wireframe-placeholder">Bảng lịch trình</div>
+                        <div class="wireframe-placeholder placeholder-row">Hàng dữ liệu</div>
+                        <div class="wireframe-placeholder placeholder-row">Hàng dữ liệu</div>
+                        <div class="wireframe-placeholder placeholder-row">Phân trang</div>
+                    </div>
+                </div>
+
+                <div class="wireframe-box stack-gap-md">
+                    <h2>Chi tiết lịch trình</h2>
+                    <div class="wireframe-placeholder">Thông tin chuyến tàu</div>
+                    <div class="wireframe-placeholder">Thời gian khởi hành - đến</div>
+                    <div class="wireframe-placeholder">Trạng thái & ghi chú</div>
+                </div>
+
+                <div class="wireframe-box stack-gap-md">
+                    <h2>Mẫu lập lịch trình</h2>
+                    <form class="form-container">
+                        <div class="form-group">
+                            <label for="train">Chọn tàu</label>
+                            <select id="train" class="form-control" title="Chọn tàu">
+                                <option>Placeholder</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="depart-time">Khởi hành</label>
+                            <input type="text" id="depart-time" class="form-control" placeholder="Ngày & giờ" title="Khởi hành">
+                        </div>
+                        <div class="form-group">
+                            <label for="arrival-time">Đến nơi</label>
+                            <input type="text" id="arrival-time" class="form-control" placeholder="Ngày & giờ" title="Đến nơi">
+                        </div>
+                        <div class="form-group">
+                            <label for="schedule-note">Ghi chú</label>
+                            <textarea id="schedule-note" class="form-control" rows="3" placeholder="Nội dung" title="Ghi chú"></textarea>
+                        </div>
+                        <button type="button" class="btn placeholder-cta">Lưu lịch trình</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="wireframe-placeholder placeholder-footer">Footer quản trị</div>
+        </div>
+    </footer>
+</body>
+</html>

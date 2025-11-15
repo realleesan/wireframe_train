@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý vé - Hệ thống đặt vé tàu</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        .sidebar {
+            background-color: #333;
+            color: #fff;
+            padding: 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+        }
+        
+        .sidebar-header {
+            margin-bottom: 20px;
+        }
+        
+        .sidebar-menu {
+            margin-bottom: 20px;
+        }
+        
+        .menu-title {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        
+        .menu-item {
+            display: block;
+            padding: 10px;
+            color: #fff;
+            text-decoration: none;
+        }
+        
+        .menu-item:hover {
+            background-color: #444;
+        }
+        
+        .menu-item.active {
+            background-color: #555;
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+        .top-bar {
+            background-color: #333;
+            color: #fff;
+            padding: 10px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .page-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .user-menu {
+            float: right;
+        }
+        
+        .notification-icon {
+            margin-right: 10px;
+        }
+        
+        .user-profile {
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        .user-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #fff;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        
+        .user-name {
+            font-size: 14px;
+            color: #fff;
+        }
+        
+        .ticket-actions {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-item {
+            margin-bottom: 10px;
+        }
+        
+        .filter-item label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .filter-item select,
+        .filter-item input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .btn-export {
+            background-color: #ccc;
+            color: #666;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-export:hover {
+            background-color: #aaa;
+        }
+        
+        .ticket-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border: 1px solid #ddd;
+        }
+        
+        .ticket-table th {
+            background-color: #ccc;
+            padding: 10px;
+            text-align: left;
+            font-size: 14px;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .ticket-table td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .ticket-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-action {
+            width: 30px;
+            height: 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .btn-view {
+            background-color: #ccc;
+            color: #666;
+        }
+        
+        .btn-print {
+            background-color: #ccc;
+            color: #666;
+        }
+        
+        .btn-cancel {
+            background-color: #ccc;
+            color: #666;
+        }
+        
+        .btn-action:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+        
+        .grayscale {
+            filter: grayscale(100%);
+        }
+        
+        .text-muted {
+            color: #999;
+        }
+        
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .status-confirmed {
+            background-color: #dff0d8;
+            color: #3c763d;
+        }
+        
+        .status-pending {
+            background-color: #f9f9f9;
+            color: #666;
+        }
+        
+        .status-cancelled {
+            background-color: #f2dede;
+            color: #a94442;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>VÉ TÀU ONLINE</h3>
+            <small>Trang quản trị</small>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-title">Chính</div>
+            <a href="dashboard.html" class="menu-item">
+                <i class="fas fa-tachometer-alt"></i> Tổng quan
+            </a>
+            
+            <div class="menu-title">Quản lý</div>
+            <a href="trains.html" class="menu-item">
+                <i class="fas fa-train"></i> Quản lý tàu
+            </a>
+            <a href="schedules.html" class="menu-item">
+                <i class="far fa-calendar-alt"></i> Lịch trình
+            </a>
+            <a href="tickets.html" class="menu-item active">
+                <i class="fas fa-ticket-alt"></i> Quản lý vé
+            </a>
+            <a href="users.html" class="menu-item">
+                <i class="fas fa-users"></i> Người dùng
+            </a>
+            
+            <div class="menu-title">Báo cáo</div>
+            <a href="reports.html" class="menu-item">
+                <i class="fas fa-chart-bar"></i> Báo cáo doanh thu
+            </a>
+            <a href="analytics.html" class="menu-item">
+                <i class="fas fa-chart-line"></i> Phân tích
+            </a>
+            
+            <div class="menu-title">Hệ thống</div>
+            <a href="settings.html" class="menu-item grayscale">
+                <i class="fas fa-cog"></i> Cài đặt
+            </a>
+            <a href="profile.html" class="menu-item grayscale">
+                <i class="far fa-user"></i> Hồ sơ
+            </a>
+            <a href="../index.html" class="menu-item">
+                <i class="fas fa-sign-out-alt"></i> Về trang chủ
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="page-title">
+                <h2>Quản lý vé</h2>
+            </div>
+            
+            <div class="user-menu">
+                <div class="notification-icon">
+                    <i class="far fa-bell" style="font-size: 20px;"></i>
+                    <span class="notification-badge">3</span>
+                </div>
+                
+                <div class="user-profile">
+                    <div class="user-avatar">A</div>
+                    <span class="user-name">Admin</span>
+                    <i class="fas fa-chevron-down" style="font-size: 12px; color: #666;"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ticket Actions -->
+        <div class="ticket-actions">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label>Từ ngày</label>
+                    <input type="text" id="fromDate" class="form-control date-picker" placeholder="Chọn ngày">
+                </div>
+                <div class="filter-item">
+                    <label>Đến ngày</label>
+                    <input type="text" id="toDate" class="form-control date-picker" placeholder="Chọn ngày">
+                </div>
+                <div class="filter-item">
+                    <label>Trạng thái</label>
+                    <select class="form-control">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="confirmed">Đã xác nhận</option>
+                        <option value="pending">Chờ xác nhận</option>
+                        <option value="cancelled">Đã hủy</option>
+                        <option value="completed">Đã hoàn thành</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label>Tìm kiếm</label>
+                    <input type="text" class="form-control" placeholder="Mã vé, tên khách hàng...">
+                </div>
+            </div>
+            
+            <button class="btn-export">
+                <i class="fas fa-file-export"></i> Xuất Excel
+            </button>
+        </div>
+        
+        <!-- Ticket Table -->
+        <div class="table-responsive">
+            <table class="ticket-table">
+                <thead>
+                    <tr>
+                        <th>Mã vé</th>
+                        <th>Hành khách</th>
+                        <th>Chuyến tàu</th>
+                        <th>Ngày đi</th>
+                        <th>Trạng thái</th>
+                        <th>Giá vé</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Ticket 1 -->
+                    <tr>
+                        <td>
+                            <div class="ticket-info">
+                                <div class="ticket-icon">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <div class="ticket-details">
+                                    <span class="ticket-code">VE20231115001</span>
+                                    <span class="ticket-passenger">Nguyễn Văn A</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Nguyễn Văn A</td>
+                        <td>
+                            <div class="ticket-route">
+                                <div>
+                                    <div class="route-stations">Hà Nội → Sài Gòn</div>
+                                    <div class="route-date">SE1 • 15/11/2025</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>15/11/2025</div>
+                            <div class="text-muted">21:00</div>
+                        </td>
+                        <td><span class="status-badge status-confirmed">Đã xác nhận</span></td>
+                        <td class="ticket-price">1,250,000 đ</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="Xem chi tiết" onclick="viewTicketDetail('VE20231115001')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-print" title="In vé">
+                                    <i class="fas fa-print"></i>
+                                </button>
+                                <button class="btn-action btn-cancel" title="Hủy vé">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Ticket 2 -->
+                    <tr>
+                        <td>
+                            <div class="ticket-info">
+                                <div class="ticket-icon">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <div class="ticket-details">
+                                    <span class="ticket-code">VE20231115002</span>
+                                    <span class="ticket-passenger">Trần Thị B</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Trần Thị B</td>
+                        <td>
+                            <div class="ticket-route">
+                                <div>
+                                    <div class="route-stations">Hà Nội → Đà Nẵng</div>
+                                    <div class="route-date">SE3 • 15/11/2025</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>15/11/2025</div>
+                            <div class="text-muted">22:00</div>
+                        </td>
+                        <td><span class="status-badge status-pending">Chờ xác nhận</span></td>
+                        <td class="ticket-price">850,000 đ</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="Xem chi tiết" onclick="viewTicketDetail('VE20231115002')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-print" title="In vé" disabled>
+                                    <i class="fas fa-print"></i>
+                                </button>
+                                <button class="btn-action btn-cancel" title="Hủy vé">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    
+                    <!-- Ticket 3 -->
+                    <tr>
+                        <td>
+                            <div class="ticket-info">
+                                <div class="ticket-icon">
+                                    <i class="fas fa-ticket-alt"></i>
+                                </div>
+                                <div class="ticket-details">
+                                    <span class="ticket-code">VE20231115003</span>
+                                    <span class="ticket-passenger">Lê Văn C</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td>Lê Văn C</td>
+                        <td>
+                            <div class="ticket-route">
+                                <div>
+                                    <div class="route-stations">Hải Phòng → Hà Nội</div>
+                                    <div class="route-date">SE5 • 16/11/2025</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div>16/11/2025</div>
+                            <div class="text-muted">05:30</div>
+                        </td>
+                        <td><span class="status-badge status-cancelled">Đã hủy</span></td>
+                        <td class="ticket-price">150,000 đ</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view" title="Xem chi tiết" onclick="viewTicketDetail('VE20231115003')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-action btn-print" title="In vé" disabled>
+                                    <i class="fas fa-print"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        <div class="pagination">
+            <div class="page-item disabled"><i class="fas fa-chevron-left"></i></div>
+            <div class="page-item active">1</div>
+            <div class="page-item">2</div>
+            <div class="page-item">3</div>
+            <div class="page-item"><i class="fas fa-chevron-right"></i></div>
+        </div>
+    </div>
+
+    <!-- Ticket Detail Modal -->
+    <div id="ticketDetailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Chi tiết vé</h3>
+                <span class="close" onclick="closeModal('ticketDetailModal')">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="ticket-detail">
+                    <div class="ticket-header">
+                        <h2 class="ticket-title">VÉ TÀU HỎA</h2>
+                        <span class="ticket-status status-confirmed">ĐÃ XÁC NHẬN</span>
+                    </div>
+                    
+                    <div class="ticket-body">
+                        <div>
+                            <div class="ticket-section">
+                                <div class="section-title">Mã đặt chỗ</div>
+                                <div class="section-content">VE20231115001</div>
+                            </div>
+                            
+                            <div class="ticket-section">
+                                <div class="section-title">Hành khách</div>
+                                <div class="section-content">Nguyễn Văn A</div>
+                                <div class="text-muted">Người lớn • CMND: 00123456789</div>
+                            </div>
+                            
+                            <div class="ticket-section">
+                                <div class="section-title">Số điện thoại</div>
+                                <div class="section-content">0912345678</div>
+                            </div>
+                            
+                            <div class="ticket-section">
+                                <div class="section-title">Email</div>
+                                <div class="section-content">nguyenvana@example.com</div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <div class="ticket-section">
+                                <div class="section-title">Chuyến tàu</div>
+                                <div class="section-content">SE1 - Hà Nội → Sài Gòn</div>
+                            </div>
+                            
+                            <div class="ticket-section">
+                                <div class="section-title">Ngày khởi hành</div>
+                                <div class="section-content">21:00, 15/11/2025</div>
+                            </div>
+                            
+                            <div class="ticket-section">
+                                <div class="section-title">Đến nơi dự kiến</div>
+                                <div class="section-content">05:30, 16/11/2025</div>
+                            </div>
+                            
+                            <div class="ticket-section">
+                                <div class="section-title">Thời gian di chuyển</div>
+                                <div class="section-content">8 giờ 30 phút</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-passengers">
+                        <div class="section-title">Thông tin hành khách</div>
+                        <table class="passenger-table">
+                            <thead>
+                                <tr>
+                                    <th>Họ tên</th>
+                                    <th>Loại vé</th>
+                                    <th>Toa/Ghế</th>
+                                    <th>Giá vé</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Nguyễn Văn A</td>
+                                    <td>Người lớn</td>
+                                    <td>Toa 5 - Ghế 12A</td>
+                                    <td>1,250,000 đ</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="ticket-summary">
+                        <div class="summary-row">
+                            <span class="summary-label">Tổng tiền vé:</span>
+                            <span class="summary-value">1,250,000 đ</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Phí dịch vụ:</span>
+                            <span class="summary-value">0 đ</span>
+                        </div>
+                        <div class="summary-row">
+                            <span class="summary-label">Khuyến mãi:</span>
+                            <span class="summary-value">-50,000 đ</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Thành tiền:</span>
+                            <span>1,200,000 đ</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ticket-actions">
+                        <button type="button" class="btn btn-outline" onclick="printTicket()">
+                            <i class="fas fa-print"></i> In vé
+                        </button>
+                        <button type="button" class="btn btn-danger" onclick="cancelTicket()">
+                            <i class="fas fa-times"></i> Hủy vé
+                        </button>
+                        <button type="button" class="btn btn-primary" onclick="closeModal('ticketDetailModal')">
+                            <i class="fas fa-check"></i> Đóng
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include Flatpickr for date picker -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
+    
+    <script>
+        // Initialize date pickers
+        document.addEventListener('DOMContentLoaded', function() {
+            // Date picker for filter
+            flatpickr(".date-picker", {
+                dateFormat: "d/m/Y",
+                locale: "vn",
+                allowInput: true
+            });
+            
+            // Add menu toggle functionality
+            const menuToggle = document.createElement('div');
+            menuToggle.className = 'menu-toggle';
+            menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            document.querySelector('.page-title').prepend(menuToggle);
+            
+            menuToggle.addEventListener('click', function() {
+                document.getElementById('sidebar').classList.toggle('active');
+            });
+            
+            // Close sidebar when clicking outside
+            document.addEventListener('click', function(e) {
+                const sidebar = document.getElementById('sidebar');
+                if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+                    sidebar.classList.remove('active');
+                }
+            });
+        });
+        
+        // View ticket detail
+        function viewTicketDetail(ticketId) {
+            document.getElementById('ticketDetailModal').style.display = 'block';
+        }
+        
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+        
+        // Print ticket
+        function printTicket() {
+            alert('Chức năng in vé đang được phát triển');
+        }
+        
+        // Cancel ticket
+        function cancelTicket() {
+            if (confirm('Bạn có chắc chắn muốn hủy vé này?')) {
+                alert('Đã hủy vé thành công!');
+                closeModal('ticketDetailModal');
+            }
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.className === 'modal') {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
